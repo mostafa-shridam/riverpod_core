@@ -14,6 +14,7 @@ The knowledge base every AI session and engineer must follow. `CLAUDE.md` (repo 
 | NOTIFICATIONS.md | Push and local notifications, Firebase setup for push, payload contract. |
 | FIREBASE.md | Optional Crashlytics and Firebase Analytics: adding Firebase files, consent, vendor switch, test crash. |
 | DEEP_LINKS.md | App links and custom scheme: host/scheme places, `assetlinks.json`, `apple-app-site-association`, Universal Links. |
+| MODULES_AUDIT.md | Audit of the optional modules (files, packages, routes, native config, tests, cross-dependencies), plus security and performance findings. Describes the code; not a rule. |
 | DECISIONS.md | Binding decisions (D-xxx), append-only. Check before proposing an alternative. |
 
 Skills (step-by-step recipes) live in `.claude/skills/`: new-feature, new-page, new-api-call,
