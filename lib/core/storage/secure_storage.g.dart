@@ -52,4 +52,4 @@ final class SecureStorageProvider
   }
 }
 
-String _$secureStorageHash() => r'f201bdf0758fc6afe6c0a63ebfe04ecbda44af60';
+String _$secureStorageHash() => r'474e38cf2bcca379e61aa0c500ac84eae5a2457b';

@@ -3,15 +3,23 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'secure_storage.g.dart';
 
-/// Keys of secrets. Tokens only; never log values read from here.
+/// Keys of secrets. Never log values read from here.
 abstract final class SecureKeys {
   static const accessToken = 'auth.accessToken';
   static const refreshToken = 'auth.refreshToken';
+
+  /// AES key of the Hive cache box (S-03, D-048). Deleted on logout like
+  /// every secret, so the next start uses a new key and an empty cache.
+  static const cacheEncryptionKey = 'storage.cacheEncryptionKey';
 }
 
 /// Secret store on the platform keystore (`flutter_secure_storage`).
 class SecureStorage {
   SecureStorage(this._storage);
+
+  /// The platform keystore store. Used by [secureStorageProvider] and by
+  /// bootstrap, which needs it before the provider container exists.
+  SecureStorage.platform() : this(const FlutterSecureStorage());
 
   final FlutterSecureStorage _storage;
 
@@ -33,5 +41,5 @@ class SecureStorage {
 /// Secret store for the whole app.
 @Riverpod(keepAlive: true)
 SecureStorage secureStorage(Ref ref) {
-  return SecureStorage(const FlutterSecureStorage());
+  return SecureStorage.platform();
 }
