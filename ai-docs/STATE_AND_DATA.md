@@ -43,7 +43,11 @@ Every read feature goes through the ONE helper in `core/storage/cache/` (Hive bo
 |---|---|---|
 | Settings (theme, onboarding seen, flags) | `hive_ce` box | `core/storage/prefs_storage.dart`; typed keys in one file |
 | Tokens, refresh token, anything secret | `flutter_secure_storage` | `core/storage/secure_storage.dart`; never in prefs/DB/logs |
-| Structured/offline data, HTTP cache | `hive_ce` boxes | D-034; no SQL, no Drift, no shared_preferences |
+| Structured/offline data, HTTP cache | `hive_ce` boxes | D-034; no SQL, no Drift, no shared_preferences. The `cache` box is AES-encrypted, key in secure storage (`openCacheBox`, D-048); the `settings` box is not, so it never holds personal data |
+
+**Backup (D-048):** Android backup and device-to-device transfer are off (`android:allowBackup="false"`, `res/xml/data_extraction_rules.xml`). An app that wants backup opts in per file, never for the cache or secure storage.
+
+**Crash reports and logs (D-048):** everything sent to the crash reporter (error text, reason, breadcrumbs, string custom keys) goes through `AppLogger.redact`, which masks bearer tokens, `key=value` secrets, emails and `+` phone numbers. Stack traces are sent as is.
 
 ## Session lifecycle
 `SessionController` (keepAlive, `core/auth/`) is the single owner of auth state. Logout = clear secure storage + cache + DB user data
