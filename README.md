@@ -186,6 +186,8 @@ choice has no recorded alternative (it is the standard package for that job).
 | Package | Locked | Used for in this repo | Why / rejected | Licence |
 |---|---|---|---|---|
 | flutter, flutter_localizations | SDK | framework; Material/Cupertino localization delegates | | BSD-3 |
+| material_ui | 1.14.0 | Material widgets and localizations (replaces `package:flutter/material.dart`) | official replacement of the deprecated SDK import; delegates through `appLocalizationDelegates` (D-047) | BSD-3 |
+| cupertino_ui | 1.1.8 | Cupertino widgets and localizations (replaces `package:flutter/cupertino.dart`) | official replacement, required by `material_ui` (D-047) | BSD-3 |
 | flutter_riverpod | 3.4.3 | DI and state | one state tool; rejected hand-written legacy providers (D-002) | MIT |
 | riverpod_annotation | 4.0.7 | `@riverpod` annotations | with `riverpod_generator` | MIT |
 | go_router | 18.1.0 | the single router, redirects, stateful shell | rejected separate routers per device (D-005) | BSD-3 |
@@ -273,7 +275,7 @@ for f in env/*.env.example; do cp "$f" "${f%.example}"; done   # same loop CI us
 
 ## Run and install
 
-Prerequisites (verified): Flutter 3.47.0 stable (CI pins this version; Dart `^3.10.1` per `pubspec.yaml`), JDK 17+ (21 works),
+Prerequisites (verified): Flutter 3.50.0 stable (CI pins this version; Dart `^3.10.1` per `pubspec.yaml`), JDK 17+ (21 works),
 Android SDK with platform 37, Xcode and CocoaPods for iOS (`pod install` runs on the first iOS build). Platforms: Android and iOS only (D-022).
 
 ```bash
@@ -336,7 +338,7 @@ The rule (D-042): the template must run with zero project data. Nothing may requ
 
 The template holds no project data (D-042): you bring your own app name and id, env values, brand, optional Firebase files and signing keys.
 
-1. **Prerequisites.** Flutter 3.47.0 stable (CI pins this), JDK 17+ (21 works), Android SDK (platform 37), Xcode + CocoaPods for iOS. Android and iOS only (D-022).
+1. **Prerequisites.** Flutter 3.50.0 stable (CI pins this), JDK 17+ (21 works), Android SDK (platform 37), Xcode + CocoaPods for iOS. Android and iOS only (D-022).
 2. **Copy.** Clone or copy the repo, delete the `.git` folder, run `git init`, first commit "Initial commit from riverpod_core".
 3. **Rename.** `dart run tool/rename_app.dart --name "My App" --id com.company.myapp`
    - Options: `--package my_app` (Dart package name, default derived from `--name`), `--host links.company.com` (deep-link https host, default `example.com`), `--dry-run` (print only; invalid input writes nothing).
@@ -476,7 +478,7 @@ flutter test --update-goldens <file>      # only for goldens your change owns, a
 3. `build-ios`: `flutter build ios --no-codesign --debug` (macOS runner).
 4. `integration-ios` (optional, nightly and on demand, not a required PR check): boots an iPhone simulator and runs the flow test.
 
-Flutter is pinned to 3.47.0 (`FLUTTER_VERSION` in the workflow); bump it deliberately. Details and verified action versions: `.github/workflows/README.md`.
+Flutter is pinned to 3.50.0 (`FLUTTER_VERSION` in the workflow); bump it deliberately. Details and verified action versions: `.github/workflows/README.md`.
 
 ## Release
 
@@ -595,3 +597,6 @@ Full text and rejected alternatives: `ai-docs/DECISIONS.md`. "Superseded" entrie
 | D-042 | Crashlytics + Firebase Analytics, strictly optional; the template runs with zero project data |
 | D-043 | No native flavors by default; mobile only; no QR scanner |
 | D-044 | Process docs retired; `ai-docs/` keeps only binding docs, new-app steps live in the README |
+| D-045 | Temporary `UPGRADE_PLAN.md` (exception to D-044, deleted when the upgrade is done) |
+| D-046 | Mock sign-in in the dev flavor only |
+| D-047 | `material_ui` / `cupertino_ui` replace the SDK Material/Cupertino imports; one delegate list |

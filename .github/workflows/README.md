@@ -13,7 +13,7 @@
 Superseded runs of the same ref are cancelled (`concurrency`). Token permissions: `contents: read`.
 
 ## Flutter version
-Stable channel, pinned to `FLUTTER_VERSION` (top of `ci.yml`, currently 3.47.0, the version used locally),
+Stable channel, pinned to `FLUTTER_VERSION` (top of `ci.yml`, currently 3.50.0, the version used locally; `material_ui` needs Flutter >= 3.47, D-047),
 cached by `subosito/flutter-action` (`cache: true`). Bump it deliberately when the template upgrades Flutter.
 
 ## Action versions (major tags; verified 2026-10-16 on each repo's GitHub "latest release" page)

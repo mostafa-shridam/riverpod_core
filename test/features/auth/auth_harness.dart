@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_core/core/design_system/theme/app_theme.dart';
+import 'package:riverpod_core/core/localization/app_locales.dart';
 
 /// Translations read straight from `assets/translations`, so widget tests show
 /// the real strings without the generated loader.
@@ -58,7 +59,7 @@ Future<void> pumpAuthPage(
         child: Builder(
           builder: (context) => MaterialApp(
             debugShowCheckedModeBanner: false,
-            localizationsDelegates: context.localizationDelegates,
+            localizationsDelegates: appLocalizationDelegates(context),
             supportedLocales: context.supportedLocales,
             locale: context.locale,
             theme: buildLightTheme(),
