@@ -47,6 +47,8 @@ Every read feature goes through the ONE helper in `core/storage/cache/` (Hive bo
 
 **Backup (D-048):** Android backup and device-to-device transfer are off (`android:allowBackup="false"`, `res/xml/data_extraction_rules.xml`). An app that wants backup opts in per file, never for the cache or secure storage.
 
+**iOS keychain (D-050):** secrets use `first_unlock_this_device`, never synced or restored to another device. Every key is in `SecureKeys.all`; a new key must be added there so the one-time migration covers it.
+
 **Crash reports and logs (D-048):** everything sent to the crash reporter (error text, reason, breadcrumbs, string custom keys) goes through `AppLogger.redact`, which masks bearer tokens, `key=value` secrets, emails and `+` phone numbers. Stack traces are sent as is.
 
 ## Session lifecycle

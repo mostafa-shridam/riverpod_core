@@ -24,7 +24,6 @@ part 'session_controller.g.dart';
 enum SessionStatus { unknown, signedOut, signedIn }
 
 /// Secure-storage key of the signed-in user's JSON.
-const _userKey = 'auth.user';
 
 /// The signed-in user, or null. Kept apart from [SessionStatus] so guards
 /// only watch the status.
@@ -64,7 +63,7 @@ class SessionController extends _$SessionController
       state = SessionStatus.signedOut;
       return;
     }
-    final user = _decodeUser(await _secure.read(_userKey));
+    final user = _decodeUser(await _secure.read(SecureKeys.user));
     ref.read(sessionUserProvider.notifier).update(user);
     if (user != null) await _tagUser(user.id);
     state = SessionStatus.signedIn;
@@ -76,7 +75,7 @@ class SessionController extends _$SessionController
     required AuthUser user,
   }) async {
     await _storeTokens(tokens);
-    await _secure.write(_userKey, jsonEncode(user.toJson()));
+    await _secure.write(SecureKeys.user, jsonEncode(user.toJson()));
     ref.read(sessionEventsProvider).markSignedIn();
     ref.read(sessionUserProvider.notifier).update(user);
     await _tagUser(user.id);
@@ -161,7 +160,7 @@ class SessionController extends _$SessionController
   /// Expiry: the refresh failed. The tokens are already gone (the interceptor
   /// deletes them), so only the user and local state go.
   Future<void> _endLocally() async {
-    await _secure.delete(_userKey);
+    await _secure.delete(SecureKeys.user);
     ref.read(sessionEpochProvider.notifier).bump();
     ref.read(sessionUserProvider.notifier).update(null);
     state = SessionStatus.signedOut;
