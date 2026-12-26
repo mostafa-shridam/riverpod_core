@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:riverpod_core/core/design_system/widgets/async/state_illustration.dart';
 import 'package:riverpod_core/core/design_system/widgets/async/state_message.dart';

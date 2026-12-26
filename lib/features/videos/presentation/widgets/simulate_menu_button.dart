@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_core/core/design_system/widgets/bottom_sheets/app_selection_sheet.dart';
 import 'package:riverpod_core/core/design_system/widgets/buttons/app_icon_button.dart';
 import 'package:riverpod_core/features/videos/data/sources/mock_scenario.dart';

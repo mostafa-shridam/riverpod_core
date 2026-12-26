@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_core/generated/locale_keys.g.dart';
 
 /// One onboarding slide: an icon illustration and two localization keys.

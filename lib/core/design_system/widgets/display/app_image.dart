@@ -3,7 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 // with dart:ui's in the gradient transform below.
 import 'package:easy_localization/easy_localization.dart'
     show StringTranslateExtension;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:riverpod_core/core/design_system/theme/theme_context.dart';
 import 'package:riverpod_core/generated/locale_keys.g.dart';

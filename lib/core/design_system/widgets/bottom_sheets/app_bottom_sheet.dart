@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:riverpod_core/core/design_system/widgets/bottom_sheets/app_sheet_frame.dart';
 import 'package:riverpod_core/core/design_system/widgets/dialogs/overlay_metrics.dart';

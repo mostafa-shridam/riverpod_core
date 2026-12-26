@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Primary floating action. Pass [label] for the extended form.
 /// [tooltip] is the accessible name and is required.

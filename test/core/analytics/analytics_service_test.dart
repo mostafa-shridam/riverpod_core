@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_core/core/analytics/analytics_backend.dart';
 import 'package:riverpod_core/core/analytics/analytics_route_observer.dart';
 import 'package:riverpod_core/core/analytics/analytics_service.dart';

@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_core/core/analytics/analytics_service.dart';
 import 'package:riverpod_core/core/device/device_info_provider.dart';
 import 'package:riverpod_core/core/logger/app_logger.dart';

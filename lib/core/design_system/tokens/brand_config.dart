@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The ONLY place a brand is defined. Rebrand an app by editing this file.
 /// Light and dark color schemes are derived from [brandSeedColor] (M3 tonal

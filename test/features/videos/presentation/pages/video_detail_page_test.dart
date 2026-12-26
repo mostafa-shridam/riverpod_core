@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_core/core/design_system/widgets/async/error_state.dart';
 import 'package:riverpod_core/core/design_system/widgets/feedback/banner/app_banner.dart';
 import 'package:riverpod_core/core/design_system/widgets/media/app_video_player.dart';

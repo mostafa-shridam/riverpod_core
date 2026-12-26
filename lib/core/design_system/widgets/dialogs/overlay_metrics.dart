@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Max width of dialogs, sheets and toasts on wide screens (DESIGN_SYSTEM.md).
 const double overlayMaxWidth = 560;

@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_core/features/app_gate/presentation/widgets/soft_update_banner.dart';
 import 'package:riverpod_core/generated/locale_keys.g.dart';
 

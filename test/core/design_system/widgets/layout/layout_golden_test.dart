@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_core/core/design_system/widgets/layout/app_app_bar.dart';
 import 'package:riverpod_core/core/design_system/widgets/layout/app_bottom_nav_bar.dart';
 import 'package:riverpod_core/core/design_system/widgets/layout/app_scaffold.dart';

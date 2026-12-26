@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_core/core/design_system/widgets/media/app_video_controller.dart';
 import 'package:riverpod_core/core/design_system/widgets/media/app_video_controls.dart';
 import 'package:riverpod_core/core/design_system/widgets/media/app_video_labels.dart';
