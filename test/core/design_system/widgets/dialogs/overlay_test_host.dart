@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_core/core/design_system/theme/app_theme.dart';
+import 'package:riverpod_core/core/localization/app_locales.dart';
 
 /// Reads `assets/translations/<lang>.json` synchronously so it works inside
 /// the fake-async zone of `testWidgets`.
@@ -66,7 +67,7 @@ Future<void> pumpOverlayHost(
             themeMode: dark ? ThemeMode.dark : ThemeMode.light,
             locale: context.locale,
             supportedLocales: context.supportedLocales,
-            localizationsDelegates: context.localizationDelegates,
+            localizationsDelegates: appLocalizationDelegates(context),
             builder: (context, child) => MediaQuery(
               data: MediaQuery.of(
                 context,

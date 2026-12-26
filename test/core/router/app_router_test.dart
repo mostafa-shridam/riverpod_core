@@ -107,7 +107,7 @@ Future<void> _pumpRouter(
           builder: (context) => Consumer(
             builder: (context, ref, _) => MaterialApp.router(
               debugShowCheckedModeBanner: false,
-              localizationsDelegates: context.localizationDelegates,
+              localizationsDelegates: appLocalizationDelegates(context),
               supportedLocales: context.supportedLocales,
               locale: context.locale,
               theme: buildLightTheme(),

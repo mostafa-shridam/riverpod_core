@@ -49,7 +49,7 @@ Future<void> pumpApp(
         child: Builder(
           builder: (context) => MaterialApp(
             debugShowCheckedModeBanner: false,
-            localizationsDelegates: context.localizationDelegates,
+            localizationsDelegates: appLocalizationDelegates(context),
             supportedLocales: context.supportedLocales,
             locale: context.locale,
             theme: buildLightTheme(),

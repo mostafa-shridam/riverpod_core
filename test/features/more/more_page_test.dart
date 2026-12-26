@@ -74,7 +74,7 @@ void main() {
           child: Builder(
             builder: (context) => MaterialApp.router(
               debugShowCheckedModeBanner: false,
-              localizationsDelegates: context.localizationDelegates,
+              localizationsDelegates: appLocalizationDelegates(context),
               supportedLocales: context.supportedLocales,
               locale: context.locale,
               theme: buildLightTheme(),
