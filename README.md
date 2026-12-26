@@ -53,7 +53,7 @@ Grouped by area.
 - Config from `env/<flavor>.env` via `flutter_dotenv`, validated at startup with a clear error screen (D-024).
   Debug builds are `dev`, release builds are `prod`, `staging` only through `lib/main_staging.dart`.
 - `bootstrap()`: guarded zone, global error handlers (logger + crash reporter), config load, storage warm-up, notifications init, formatting init, `runApp`.
-- Native build health: Gradle 8.14.3, AGP 8.11.1, Kotlin 2.4.0, `compileSdk` 37, `minSdk` 24, iOS 15.0 + CocoaPods.
+- Native build health: Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20 (D-049), `compileSdk` 37, `minSdk` 24, iOS 15.0 + CocoaPods.
 - Scripts: `tool/rename_app.dart` (rename name/id/package), `tool/new_feature.dart` (scaffold a feature), `tool/release/*` (signed release builds).
 
 ### Networking
@@ -373,7 +373,7 @@ The template holds no project data (D-042): you bring your own app name and id, 
     Build with `tool/release/build_android.sh` and `tool/release/build_ios.sh` (`[--flavor staging|prod]`; they run the gate, then obfuscated release builds; see `tool/release/README.md`). Before shipping run `.claude/skills/release-check/SKILL.md`. Signing files and `build-symbols/` stay untracked.
 15. **Integration and smoke.** `flutter test integration_test/app_flow_test.dart -d <simulator-udid>` drives the real app (not in the default gate); `tool/smoke.sh [udid]` proves a clean clone works (commit first). See "Integration test and smoke script".
 16. **Not verified in the template; check on real devices in your app:** biometric app lock, Android `FLAG_SECURE` and the iOS cover view, FCM/APNs delivery, Crashlytics delivery, https link verification.
-    Verified toolchain: Gradle 8.14.3, AGP 8.11.1, Kotlin 2.4.0, `compileSdk` 37, `minSdk` 24, iOS 15.0.
+    Verified toolchain: Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20 (D-049), `compileSdk` 37, `minSdk` 24, iOS 15.0.
 
 ### Scaffold a feature
 
@@ -507,11 +507,11 @@ Details: `tool/release/README.md`, `.claude/skills/release-check/SKILL.md`.
 |---|---|
 | App shows "Invalid app configuration" | an env file is missing/empty or a key is invalid: copy `env/<flavor>.env.example` to `env/<flavor>.env`, fix the listed problems, restart (hot reload does not reload assets) |
 | `flutter test` fails with a missing env or asset error | create the `env/*.env` files from the examples (CI does the same) |
-| Gradle: "Your project's Gradle version is lower than Flutter's minimum" | wrapper must be >= 8.14 (template: 8.14.3 in `android/gradle/wrapper/gradle-wrapper.properties`) |
-| Kotlin: "Module was compiled with an incompatible version of Kotlin" | plugins ship Kotlin 2.4 metadata; the Kotlin Gradle plugin in `android/settings.gradle.kts` must be >= 2.4.0 |
+| Gradle: "Your project's Gradle version is lower than Flutter's minimum" | Flutter 3.50 needs Gradle >= 9.3.1 (template: 9.5.0 in `android/gradle/wrapper/gradle-wrapper.properties`, D-049) |
+| Kotlin: "Module was compiled with an incompatible version of Kotlin" | plugins ship Kotlin 2.4 metadata; the Kotlin Gradle plugin in `android/settings.gradle.kts` must be >= 2.4.10 for Flutter 3.50 (template: 2.4.20) |
 | `compileSdk` error from `permission_handler_android` | `compileSdk = 37` in `android/app/build.gradle.kts` |
 | Kotlin DSL error about `kotlinOptions { jvmTarget }` | removed in Kotlin 2.4: use `kotlin { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }` (already done) |
-| Flutter warns that Gradle < 9.1 / AGP < 9.0.1 will be dropped | known; plan the upgrade as its own task once Firebase and other plugins support AGP 9 |
+| Flutter warns that the app and some plugins apply the Kotlin Gradle Plugin ("migrate to Built-in Kotlin") | known (D-049): a warning in 3.50, a failure in a future Flutter. The app migration is its own task; the plugin warnings go away when those plugins update |
 | iOS build fails in CocoaPods | `cd ios && pod install --repo-update`; deployment target must be 15.0; the Podfile sets the `permission_handler` macros (camera, photos, microphone, notifications) |
 | iOS notifications never arrive | real device, APNs key uploaded, Push capability on (see `ai-docs/NOTIFICATIONS.md`) |
 | "Release build requires android/key.properties" | expected without signing material: create `android/key.properties` (see Release) |
