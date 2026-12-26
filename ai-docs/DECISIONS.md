@@ -228,3 +228,9 @@ A new package entry records the latest stable version and licence at the time it
 - Decision: `ai-docs/` keeps only architecture, rules, conventions, design system, networking, state/data, testing, notifications, Firebase, deep links and this log. The new-app steps live in the root `README.md` ("Start a new app from this template"). Changes are made on a small branch off `main`, run the gate from `CLAUDE.md`, and update the doc that owns the rule when behaviour changes. Questions go to the owner. This supersedes D-014 and the Lead/worker parts of D-001 and D-011.
 - Why: an AI or engineer should read only what it must follow; history lives in version control.
 - Rejected: keeping the task list and reports as an archive (they drift and cite files that no longer exist).
+
+## D-045 — Temporary UPGRADE_PLAN.md (owner instruction; temporary exception to D-044)
+- Context: the owner started a multi-phase upgrade (cleanup, security, performance, architecture and modules, CLI, brand and UI) and asked for the plan to live in the repo.
+- Decision: `UPGRADE_PLAN.md` in the repo root holds the owner's plan, word for word. It is a process document, so it is a temporary exception to D-044. It is deleted when all phases are done. It is not a rule: rules still come only from `CLAUDE.md` and `ai-docs/`, and every change the plan asks for goes through those docs (and a DECISION where needed). `ai-docs/MODULES_AUDIT.md` is a describe-the-code audit, also not a rule.
+- Why: every session works from the same plan text without the owner pasting it again.
+- Rejected: keeping the plan only in chat (lost between sessions).
