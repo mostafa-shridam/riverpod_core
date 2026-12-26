@@ -10,6 +10,7 @@ abstract final class AuthEndpoints {
   static const forgotPassword = '/auth/forgot-password';
 }
 
-/// Runs the auth feature against an in-memory source (no backend needed).
-/// Set to false once [AuthEndpoints] exist on the server.
+/// Runs the auth feature against an in-memory source (no backend needed),
+/// in the dev flavor only: staging and prod always use [AuthEndpoints]
+/// (D-046). Set to false once [AuthEndpoints] exist on the server.
 const bool authUseMockSource = true;

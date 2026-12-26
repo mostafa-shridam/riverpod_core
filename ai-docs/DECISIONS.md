@@ -228,3 +228,9 @@ A new package entry records the latest stable version and licence at the time it
 - Decision: `ai-docs/` keeps only architecture, rules, conventions, design system, networking, state/data, testing, notifications, Firebase, deep links and this log. The new-app steps live in the root `README.md` ("Start a new app from this template"). Changes are made on a small branch off `main`, run the gate from `CLAUDE.md`, and update the doc that owns the rule when behaviour changes. Questions go to the owner. This supersedes D-014 and the Lead/worker parts of D-001 and D-011.
 - Why: an AI or engineer should read only what it must follow; history lives in version control.
 - Rejected: keeping the task list and reports as an archive (they drift and cite files that no longer exist).
+
+## D-046 — Mock sign-in in the dev flavor only (owner instruction)
+- Context: `authUseMockSource = true` was a plain constant, so every flavor, prod included, signed in through `MockAuthSource` until someone edited it (`ai-docs/MODULES_AUDIT.md` P-02 / S-01).
+- Decision: `authRemoteSourceProvider` returns `MockAuthSource` only when `authUseMockSource` is true AND `AppConfig.flavor` is `Flavor.dev`. Staging and prod always use `HttpAuthRemoteSource` with `AuthEndpoints`, whatever the constant says. A guard test (`test/features/auth/auth_source_selection_test.dart`) checks the three flavors.
+- Why: a staging or release build can never ship fake sign-in; dev still runs with no backend.
+- Rejected: failing the release build while the constant is true (blocks a release that uses staging/prod endpoints for nothing); a new env key (one more place to get wrong, and env files are not checked by the compiler).

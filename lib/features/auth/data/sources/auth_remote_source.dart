@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:riverpod_core/core/auth/auth_endpoints.dart';
+import 'package:riverpod_core/core/config/app_config.dart';
+import 'package:riverpod_core/core/config/flavor.dart';
 import 'package:riverpod_core/core/network/dio_client.dart';
 import 'package:riverpod_core/features/auth/data/models/auth_requests.dart';
 import 'package:riverpod_core/features/auth/data/models/auth_session.dart';
@@ -55,9 +57,12 @@ class HttpAuthRemoteSource implements AuthRemoteSource {
   }
 }
 
-/// The source the app uses: the mock while [authUseMockSource] is on.
+/// The source the app uses. The mock only in [Flavor.dev] while
+/// [authUseMockSource] is on; staging and prod always call the real
+/// endpoints (D-046).
 @Riverpod(keepAlive: true)
 AuthRemoteSource authRemoteSource(Ref ref) {
-  if (authUseMockSource) return MockAuthSource();
+  final flavor = ref.watch(appConfigProvider).flavor;
+  if (authUseMockSource && flavor == Flavor.dev) return MockAuthSource();
   return HttpAuthRemoteSource(ref.watch(dioProvider));
 }
