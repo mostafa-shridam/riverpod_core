@@ -80,6 +80,38 @@ void main() {
       expect(backend.errors.last.fatal, isFalse);
     });
 
+    test(
+      'errors leave the device without tokens or personal data (S-04)',
+      () async {
+        await reporter.recordError(
+          Exception('Bearer abc.def.ghi failed for ana@example.com token=xyz1'),
+          null,
+          reason: 'login password=hunter2 for +20 100 123 4567',
+        );
+        final sent = backend.errors.single;
+        final text = '${sent.error} ${sent.reason}';
+        for (final secret in [
+          'abc.def.ghi',
+          'ana@example.com',
+          'xyz1',
+          'hunter2',
+          '100 123 4567',
+        ]) {
+          expect(text, isNot(contains(secret)), reason: secret);
+        }
+        expect('${sent.error}', startsWith('Exception: '));
+      },
+    );
+
+    test('breadcrumbs and custom key values are redacted too (S-04)', () async {
+      await reporter.log('signed in as ana@example.com');
+      await reporter.setCustomKey('last_query', 'token=abc');
+      await reporter.setCustomKey('count', 3);
+      expect(backend.logs.single, isNot(contains('ana@example.com')));
+      expect(backend.keys['last_query'], isNot(contains('abc')));
+      expect(backend.keys['count'], 3);
+    });
+
     test('user id is set, and cleared with an empty identifier', () async {
       await reporter.setUserId('u1');
       await reporter.setUserId(null);
