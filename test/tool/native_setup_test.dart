@@ -95,4 +95,45 @@ void main() {
       }
     });
   });
+
+  group('backup (S-02, D-048)', () {
+    test('Android backup is off and points to the rules files', () {
+      final manifest = _read('android/app/src/main/AndroidManifest.xml');
+      expect(manifest, contains('android:allowBackup="false"'));
+      expect(manifest, contains('android:fullBackupContent="false"'));
+      expect(
+        manifest,
+        contains('android:dataExtractionRules="@xml/data_extraction_rules"'),
+      );
+    });
+
+    test(
+      'Android 12+ excludes every domain from cloud and device transfer',
+      () {
+        final rules = _read(
+          'android/app/src/main/res/xml/data_extraction_rules.xml',
+        );
+        for (final section in ['cloud-backup', 'device-transfer']) {
+          final body = RegExp(
+            '<$section>(.*?)</$section>',
+            dotAll: true,
+          ).firstMatch(rules)?.group(1);
+          expect(body, isNotNull, reason: section);
+          for (final domain in [
+            'root',
+            'file',
+            'database',
+            'sharedpref',
+            'external',
+          ]) {
+            expect(
+              body,
+              contains('<exclude domain="$domain" path="."/>'),
+              reason: '$section / $domain',
+            );
+          }
+        }
+      },
+    );
+  });
 }
