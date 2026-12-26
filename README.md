@@ -73,7 +73,7 @@ Grouped by area.
 
 ### Auth and security
 - Session (`SessionController`, keepAlive): restore at startup, sign in/out, refresh through the single-flight refresher, expiry handling.
-- Login, register and forgot-password pages on design-system widgets only; endpoints in ONE file (`auth_endpoints.dart`); an in-memory mock source (`authUseMockSource = true`) lets the app run with no backend.
+- Login, register and forgot-password pages on design-system widgets only; endpoints in ONE file (`auth_endpoints.dart`); an in-memory mock source (`authUseMockSource = true`) lets the dev flavor run with no backend; staging and prod always use the real endpoints (D-046).
 - Splash -> onboarding -> auth -> home with pure redirect rules (`appRedirect`) and a startup sequence.
 - Biometric app lock (`local_auth`), screenshot blocking and app-switcher cover (own `MethodChannel`: Android `FLAG_SECURE`, iOS cover view), a security settings page (D-041).
 - No root/jailbreak detection on purpose: client-side checks give false confidence (D-041).
@@ -298,7 +298,7 @@ dart format lib/generated   # the l10n generators emit unformatted Dart; CI chec
 
 Android: debug builds need nothing else. iOS: open `ios/Runner.xcworkspace` once to pick your signing team for device builds; the
 simulator needs no signing. The default `dev` backend URL (`http://10.0.2.2:8080`) is the Android emulator's host loopback; change it
-in `env/dev.env`. With `authUseMockSource = true` (default in `lib/core/auth/auth_endpoints.dart`) the login flow works with no backend,
+in `env/dev.env`. With `authUseMockSource = true` (default in `lib/core/auth/auth_endpoints.dart`) the login flow works with no backend in dev (staging and prod always call the real endpoints, D-046),
 and the demo `videos` feature uses a mock source (dev/staging only).
 
 ## Remote config, app lock and deep links
@@ -347,7 +347,7 @@ The template holds no project data (D-042): you bring your own app name and id, 
    (keys: `APP_NAME`, `API_BASE_URL`, `CONNECT_TIMEOUT_MS`, `RECEIVE_TIMEOUT_MS`, optional `LOG_LEVEL`, `ENABLE_CRASH_REPORTING`, `ENABLE_ANALYTICS`, `CRASH_DSN`, `REMOTE_CONFIG_PATH`).
    - `flutter run` = dev (debug), `flutter run --release` = prod, `flutter run -t lib/main_staging.dart` = staging (D-024). Staging and prod need an `https` base URL.
    - The app refuses to start, with an on-screen list of problems, if a required key is missing or invalid. The real `env/*.env` files are git-ignored and bundled in the app: never put real secrets in them.
-   - Set `authUseMockSource` to `false` in `lib/core/auth/auth_endpoints.dart` and set your real endpoints there once your backend exists.
+   - Set `authUseMockSource` to `false` in `lib/core/auth/auth_endpoints.dart` and set your real endpoints there once your backend exists. The mock is used in dev only; staging and prod sign in through the real endpoints (D-046).
 5. **Firebase (optional).** Skip it and the app still runs: push is off with one log line, everything else works.
    - Push: create the Firebase project, add `google-services.json` to `android/app/` and `GoogleService-Info.plist` to `ios/Runner/` locally (git-ignored, never commit; the Gradle plugins and the iOS symbol-upload phase switch on by themselves once the files exist),
      upload an APNs auth key, enable Push Notifications + Background Modes (Remote notifications). Implement `PushTokenRegistrar` for your API and override `pushTokenRegistrarProvider`; add your notification `type` values to `routeForDeepLink` in `core/router/routes.dart`. Checklist and testing: `ai-docs/NOTIFICATIONS.md`.

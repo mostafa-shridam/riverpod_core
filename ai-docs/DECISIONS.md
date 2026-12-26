@@ -234,3 +234,9 @@ A new package entry records the latest stable version and licence at the time it
 - Decision: `UPGRADE_PLAN.md` in the repo root holds the owner's plan, word for word. It is a process document, so it is a temporary exception to D-044. It is deleted when all phases are done. It is not a rule: rules still come only from `CLAUDE.md` and `ai-docs/`, and every change the plan asks for goes through those docs (and a DECISION where needed). `ai-docs/MODULES_AUDIT.md` is a describe-the-code audit, also not a rule.
 - Why: every session works from the same plan text without the owner pasting it again.
 - Rejected: keeping the plan only in chat (lost between sessions).
+
+## D-046 — Mock sign-in in the dev flavor only (owner instruction)
+- Context: `authUseMockSource = true` was a plain constant, so every flavor, prod included, signed in through `MockAuthSource` until someone edited it (`ai-docs/MODULES_AUDIT.md` P-02 / S-01).
+- Decision: `authRemoteSourceProvider` returns `MockAuthSource` only when `authUseMockSource` is true AND `AppConfig.flavor` is `Flavor.dev`. Staging and prod always use `HttpAuthRemoteSource` with `AuthEndpoints`, whatever the constant says. A guard test (`test/features/auth/auth_source_selection_test.dart`) checks the three flavors.
+- Why: a staging or release build can never ship fake sign-in; dev still runs with no backend.
+- Rejected: failing the release build while the constant is true (blocks a release that uses staging/prod endpoints for nothing); a new env key (one more place to get wrong, and env files are not checked by the compiler).
