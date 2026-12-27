@@ -46,6 +46,7 @@ jobs:
         # The easy_localization generators emit unformatted Dart; tracked files are formatted.
         run: |
           dart format lib/generated
+          dart tool/sort_locales.dart
           git diff --exit-code
       - name: Format
         run: dart format --set-exit-if-changed lib test tool
