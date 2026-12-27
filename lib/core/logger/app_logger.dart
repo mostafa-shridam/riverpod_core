@@ -67,10 +67,22 @@ class AppLogger {
     caseSensitive: false,
   );
 
-  /// Masks bearer tokens and `key=value` / `"key": "value"` secrets in [text].
+  static final RegExp _email = RegExp(
+    r'[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}',
+  );
+
+  /// International phone numbers (`+` then 8 or more digits, spaces, dots,
+  /// dashes or brackets). Local numbers without `+` are not detected.
+  static final RegExp _phone = RegExp(r'\+\d[\d\s().\-]{6,}\d');
+
+  /// Masks bearer tokens, `key=value` / `"key": "value"` secrets, email
+  /// addresses and international phone numbers in [text]. Used for logs and
+  /// for everything sent to the crash reporter (S-04).
   static String redact(String text) => text
       .replaceAll(_bearer, 'Bearer ***')
-      .replaceAllMapped(_secretPair, (match) => '${match[1]}${match[2]}***');
+      .replaceAllMapped(_secretPair, (match) => '${match[1]}${match[2]}***')
+      .replaceAll(_email, '<email>')
+      .replaceAll(_phone, '<phone>');
 
   static void _developerSink(
     LogLevel level,

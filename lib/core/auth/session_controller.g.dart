@@ -8,16 +8,19 @@ part of 'session_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Secure-storage key of the signed-in user's JSON.
 /// The signed-in user, or null. Kept apart from [SessionStatus] so guards
 /// only watch the status.
 
 @ProviderFor(SessionUser)
 final sessionUserProvider = SessionUserProvider._();
 
+/// Secure-storage key of the signed-in user's JSON.
 /// The signed-in user, or null. Kept apart from [SessionStatus] so guards
 /// only watch the status.
 final class SessionUserProvider
     extends $NotifierProvider<SessionUser, AuthUser?> {
+  /// Secure-storage key of the signed-in user's JSON.
   /// The signed-in user, or null. Kept apart from [SessionStatus] so guards
   /// only watch the status.
   SessionUserProvider._()
@@ -49,6 +52,7 @@ final class SessionUserProvider
 
 String _$sessionUserHash() => r'cf7db2fbb93ecf6b7108af92da1d6c54faf4f236';
 
+/// Secure-storage key of the signed-in user's JSON.
 /// The signed-in user, or null. Kept apart from [SessionStatus] so guards
 /// only watch the status.
 
@@ -112,7 +116,7 @@ final class SessionControllerProvider
   }
 }
 
-String _$sessionControllerHash() => r'58769894f66f3abf80a9656ff635423c1a2d73c1';
+String _$sessionControllerHash() => r'f39755b976debf211c68837237068c8166cd1f1d';
 
 /// Single owner of the session. Guards read the [SessionStatus]. The
 /// controller is also the app's [AccessTokenRefresher], so the Dio refresh

@@ -16,6 +16,9 @@ abstract final class PrefKeys {
 
   static const dismissedUpdateVersions = 'app.remoteConfig.dismissedUpdates';
 
+  /// Keychain accessibility already applied to the stored secrets (D-050).
+  static const secureStorageMigration = 'app.secureStorageAccessibility';
+
   static const userPrefix = 'user.';
   static const notificationsEnabled = 'user.notificationsEnabled';
   static const disabledNotificationChannels =

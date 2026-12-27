@@ -22,19 +22,25 @@ import 'package:riverpod_core/core/permissions/permission_service.dart';
 import 'package:riverpod_core/core/storage/cache/cache_prune_scheduler.dart';
 import 'package:riverpod_core/core/storage/hive_boxes.dart';
 import 'package:riverpod_core/core/storage/prefs_storage.dart';
+import 'package:riverpod_core/core/storage/secure_storage.dart';
+import 'package:riverpod_core/core/storage/secure_storage_migration.dart';
 import 'package:riverpod_core/core/utils/formatting/formatting_setup.dart';
 import 'package:riverpod_core/generated/codegen_loader.g.dart';
 
 /// Shows the app. `runApp` in production; a capture in tests.
 typedef AppRunner = void Function(Widget app);
 
-/// Opens the local stores (D-034): Hive in the app documents directory, then
-/// the settings and cache boxes. Returns the provider overrides that expose them.
+/// Opens the local stores (D-034): Hive in the app documents directory, the
+/// settings box, the one-time keychain migration (D-050), then the encrypted
+/// cache box (S-03, D-048). Returns the provider overrides that expose them.
 Future<List<Override>> openAppStorage() async {
   await Hive.initFlutter();
+  final settings = await Hive.openBox<dynamic>(HiveBoxNames.settings);
+  final secure = SecureStorage.platform();
+  await migrateSecureStorage(secure, settings);
   return storageOverrides(
-    settings: await Hive.openBox<dynamic>(HiveBoxNames.settings),
-    cache: await Hive.openBox<Map<dynamic, dynamic>>(HiveBoxNames.cache),
+    settings: settings,
+    cache: await openCacheBox(secure),
   );
 }
 
