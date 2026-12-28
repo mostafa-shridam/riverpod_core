@@ -5,7 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:riverpod_core/core/permissions/app_permission.dart';
 import 'package:riverpod_core/core/permissions/permission_rationale.dart';
 
-part 'permission_service.g.dart';
+part 'generated/permission_service.g.dart';
 
 /// The platform side of permissions. Tests implement it with a fake, so no
 /// platform channel is needed.

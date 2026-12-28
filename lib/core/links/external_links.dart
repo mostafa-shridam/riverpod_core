@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-part 'external_links.g.dart';
+part 'generated/external_links.g.dart';
 
 /// The schemes the app may hand to the operating system.
 const allowedLinkSchemes = {'http', 'https', 'mailto', 'tel'};

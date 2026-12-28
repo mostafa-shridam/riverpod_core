@@ -6,7 +6,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:riverpod_core/core/design_system/widgets/feedback/snackbar/app_message.dart';
 import 'package:riverpod_core/core/design_system/widgets/feedback/snackbar/app_toast.dart';
 
-part 'app_messenger.g.dart';
+part 'generated/app_messenger.g.dart';
 
 /// Root-level message queue. Shows ONE toast at a time; the rest wait.
 ///

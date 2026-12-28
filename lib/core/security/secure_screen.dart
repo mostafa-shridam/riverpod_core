@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'secure_screen.g.dart';
+part 'generated/secure_screen.g.dart';
 
 /// The native side of screenshot blocking. Tests implement it with a fake.
 abstract interface class SecureScreenBackend {

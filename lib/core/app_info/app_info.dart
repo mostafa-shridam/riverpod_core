@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'app_info.g.dart';
+part 'generated/app_info.g.dart';
 
 /// What the installed app says about itself. Pairs with `DeviceInfo` (the
 /// device facts) when a backend call needs both.

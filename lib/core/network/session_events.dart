@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'session_events.g.dart';
+part 'generated/session_events.g.dart';
 
 /// Signals that the session can no longer be renewed. The auth feature
 /// listens and sends the user to sign-in; the network layer only raises the signal.

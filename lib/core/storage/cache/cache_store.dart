@@ -3,7 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:riverpod_core/core/storage/cache/cache_policy.dart';
 import 'package:riverpod_core/core/storage/hive_boxes.dart';
 
-part 'cache_store.g.dart';
+part 'generated/cache_store.g.dart';
 
 /// One cached payload with its retention data (D-038).
 class CacheEntry {

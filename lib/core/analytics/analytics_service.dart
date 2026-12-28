@@ -5,7 +5,7 @@ import 'package:riverpod_core/core/config/app_config.dart';
 import 'package:riverpod_core/core/firebase/firebase_bootstrap.dart';
 import 'package:riverpod_core/core/logger/app_logger.dart';
 
-part 'analytics_service.g.dart';
+part 'generated/analytics_service.g.dart';
 
 /// Product analytics. Callers only depend on this interface. Never pass
 /// personal data or secrets as params.

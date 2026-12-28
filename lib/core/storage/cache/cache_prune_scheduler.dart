@@ -8,7 +8,7 @@ import 'package:riverpod_core/core/storage/cache/cache_policy.dart';
 import 'package:riverpod_core/core/storage/cache/cache_pruner.dart';
 import 'package:riverpod_core/core/storage/prefs_storage.dart';
 
-part 'cache_prune_scheduler.g.dart';
+part 'generated/cache_prune_scheduler.g.dart';
 
 /// Prunes the cache at startup, after the first frame, and when the app resumes
 /// after more than [resumeInterval] (D-038). Runs off the critical path. A

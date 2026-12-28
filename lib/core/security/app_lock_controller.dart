@@ -8,8 +8,8 @@ import 'package:riverpod_core/core/security/secure_screen.dart';
 import 'package:riverpod_core/core/storage/prefs_storage.dart';
 import 'package:riverpod_core/generated/locale_keys.g.dart';
 
-part 'app_lock_controller.freezed.dart';
-part 'app_lock_controller.g.dart';
+part 'generated/app_lock_controller.freezed.dart';
+part 'generated/app_lock_controller.g.dart';
 
 /// Prefs slot of the "app lock on" flag. It is a device setting, so it does
 /// not start with `user.` and survives logout. Stored through the generic

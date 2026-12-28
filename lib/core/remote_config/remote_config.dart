@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'remote_config.freezed.dart';
-part 'remote_config.g.dart';
+part 'generated/remote_config.freezed.dart';
+part 'generated/remote_config.g.dart';
 
 /// Maintenance window from the server. While [enabled], the app shows the
 /// maintenance page instead of its content.

@@ -2,7 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:riverpod_core/core/storage/cache/cache_policy.dart';
 import 'package:riverpod_core/core/storage/cache/cache_store.dart';
 
-part 'cache_pruner.g.dart';
+part 'generated/cache_pruner.g.dart';
 
 /// What one prune removed: entries past their own maxAge, then the least
 /// recently accessed entries over the cap.

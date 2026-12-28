@@ -3,7 +3,7 @@ import 'package:riverpod_core/core/config/config_exception.dart';
 import 'package:riverpod_core/core/config/flavor.dart';
 import 'package:riverpod_core/core/config/log_level.dart';
 
-part 'app_config.g.dart';
+part 'generated/app_config.g.dart';
 
 /// Typed, validated configuration loaded from `env/<flavor>.env` (D-024).
 class AppConfig {

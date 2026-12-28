@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'auth_user.freezed.dart';
-part 'auth_user.g.dart';
+part 'generated/auth_user.freezed.dart';
+part 'generated/auth_user.g.dart';
 
 /// The signed-in user. Shared because the session (core) and the auth feature
 /// both use it.

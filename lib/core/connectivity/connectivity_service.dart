@@ -1,7 +1,7 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'connectivity_service.g.dart';
+part 'generated/connectivity_service.g.dart';
 
 /// Whether the device has a network interface up. This is the link state
 /// reported by the OS, not proof that a given server is reachable: request

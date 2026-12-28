@@ -4,7 +4,7 @@ import 'package:riverpod_core/core/config/flavor.dart';
 import 'package:riverpod_core/features/videos/data/sources/mock_scenario.dart';
 import 'package:riverpod_core/features/videos/data/videos_repository.dart';
 
-part 'mock_scenario_controller.g.dart';
+part 'generated/mock_scenario_controller.g.dart';
 
 /// Whether the "simulate" menu shows: never in prod, and only while the
 /// mock source is active.

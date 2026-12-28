@@ -5,7 +5,7 @@
 - Classes/enums/typedefs: `UpperCamelCase`. Members/variables/functions: `lowerCamelCase`. Constants: `lowerCamelCase` (not SCREAMING).
 - Suffixes: `XPage` (route widget, in `presentation/pages/`), `XWidget` only for feature-private widgets, `XRepository` (concrete class, no interface, no `Impl`),
   `XRemoteSource` / `XLocalSource` (in `data/sources/`), models are plain names (`Product`, freezed + json_serializable, no `Dto` suffix), `XState` for freezed state classes, `XException`.
-- Generated files: `*.g.dart`, `*.freezed.dart` next to the source file. Never edit, never hand-write.
+- Generated files: `lib/<dir>/foo.dart` generates `lib/<dir>/generated/foo.g.dart` and `lib/<dir>/generated/foo.freezed.dart`, so the source declares `part 'generated/foo.g.dart';` (D-051). `build.yaml` does this for every folder under `lib/`; never add a per-folder path. Never edit, never hand-write.
 - Test file: same path under `test/` + `_test.dart`.
 
 ## Pages and routes

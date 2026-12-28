@@ -5,7 +5,7 @@ import 'package:riverpod_core/core/crash/firebase_crash_reporter.dart';
 import 'package:riverpod_core/core/firebase/firebase_bootstrap.dart';
 import 'package:riverpod_core/core/logger/app_logger.dart';
 
-part 'crash_reporter.g.dart';
+part 'generated/crash_reporter.g.dart';
 
 /// Reports unexpected errors to a crash backend. Implementations: Noop (off,
 /// or Firebase not configured), Console (development), Firebase Crashlytics

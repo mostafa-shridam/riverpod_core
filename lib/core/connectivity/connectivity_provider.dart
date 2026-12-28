@@ -4,7 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'package:riverpod_core/core/connectivity/connectivity_service.dart';
 
-part 'connectivity_provider.g.dart';
+part 'generated/connectivity_provider.g.dart';
 
 /// Online/offline status: the current value first, then each change. Repeated
 /// identical statuses are dropped. While the first check runs the value is

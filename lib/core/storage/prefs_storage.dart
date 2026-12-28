@@ -2,7 +2,7 @@ import 'package:hive_ce/hive_ce.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:riverpod_core/core/storage/hive_boxes.dart';
 
-part 'prefs_storage.g.dart';
+part 'generated/prefs_storage.g.dart';
 
 /// Every settings key the app uses. Keys starting with [userPrefix] belong to
 /// the signed-in user and are wiped on logout; the others are device settings.

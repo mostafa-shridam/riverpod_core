@@ -14,7 +14,7 @@ import 'package:riverpod_core/features/videos/data/sources/mock_scenario.dart';
 import 'package:riverpod_core/features/videos/data/sources/videos_mock_source.dart';
 import 'package:riverpod_core/features/videos/data/sources/videos_remote_source.dart';
 
-part 'videos_repository.g.dart';
+part 'generated/videos_repository.g.dart';
 
 /// THE switch between demo data and the real backend. `true` serves
 /// `sampleVideos` from [VideosMockSource]; set `false` to call

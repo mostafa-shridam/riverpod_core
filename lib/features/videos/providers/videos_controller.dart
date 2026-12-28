@@ -2,7 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:riverpod_core/features/videos/data/videos_repository.dart';
 import 'package:riverpod_core/features/videos/providers/videos_state.dart';
 
-part 'videos_controller.g.dart';
+part 'generated/videos_controller.g.dart';
 
 /// State and actions of the videos list page.
 @riverpod

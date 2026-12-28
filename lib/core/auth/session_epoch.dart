@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'session_epoch.g.dart';
+part 'generated/session_epoch.g.dart';
 
 /// Counts sign-outs. Logout bumps it; providers that hold user data watch it
 /// (`ref.watch(sessionEpochProvider)`) and rebuild, so no user data survives

@@ -2,7 +2,7 @@
 
 ## Riverpod + codegen
 - Packages: `flutter_riverpod`, `riverpod_annotation`, dev: `riverpod_generator`, `build_runner` (D-002; `riverpod_lint` is not used, see D-017).
-- Use `@riverpod` only. Generated files sit beside the source (`x.g.dart`) — the custom `build_extensions` redirect to `generated/` folders is removed (D-003).
+- Use `@riverpod` only. Generated files go to a `generated/` folder next to the source (`part 'generated/x.g.dart';`, D-051, see CONVENTIONS.md).
 - Notifier shape:
 ```dart
 @riverpod

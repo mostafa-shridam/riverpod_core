@@ -4,7 +4,7 @@ import 'package:riverpod_core/core/logger/app_logger.dart';
 import 'package:riverpod_core/core/remote_config/remote_config_provider.dart';
 import 'package:riverpod_core/core/storage/prefs_storage.dart';
 
-part 'startup_controller.g.dart';
+part 'generated/startup_controller.g.dart';
 
 /// How long the splash stays up at least, so a fast start does not flash it.
 /// Tests override it with zero.

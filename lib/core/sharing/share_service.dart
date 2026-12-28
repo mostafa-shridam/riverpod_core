@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:share_plus/share_plus.dart';
 
-part 'share_service.g.dart';
+part 'generated/share_service.g.dart';
 
 /// Platform seam: tests implement it with a fake, so no channel is needed.
 abstract interface class ShareBackend {

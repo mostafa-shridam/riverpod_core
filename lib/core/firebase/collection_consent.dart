@@ -3,7 +3,7 @@ import 'package:riverpod_core/core/analytics/analytics_service.dart';
 import 'package:riverpod_core/core/crash/crash_reporter.dart';
 import 'package:riverpod_core/core/storage/prefs_storage.dart';
 
-part 'collection_consent.g.dart';
+part 'generated/collection_consent.g.dart';
 
 /// Value used until the user chooses. An app that needs opt-in consent flips
 /// it here, in one place.

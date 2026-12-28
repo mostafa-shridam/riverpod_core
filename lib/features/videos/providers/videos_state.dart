@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_core/features/videos/data/models/video.dart';
 
-part 'videos_state.freezed.dart';
+part 'generated/videos_state.freezed.dart';
 
 /// The loaded list plus the search text. Two dimensions of state, so it is a
 /// freezed class and not a bare `AsyncValue<List<Video>>`.

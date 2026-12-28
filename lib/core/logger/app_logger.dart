@@ -4,7 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:riverpod_core/core/config/app_config.dart';
 import 'package:riverpod_core/core/config/log_level.dart';
 
-part 'app_logger.g.dart';
+part 'generated/app_logger.g.dart';
 
 /// Receives every record that passed the level filter.
 typedef LogSink =

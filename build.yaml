@@ -1,6 +1,28 @@
 targets:
   $default:
     builders:
+      # Every generated file goes to a `generated/` folder next to its source,
+      # for every folder under lib/ (D-051):
+      #   lib/<dir>/foo.dart -> lib/<dir>/generated/foo.g.dart
+      #                         lib/<dir>/generated/foo.freezed.dart
+      # json_serializable, riverpod_generator and go_router_builder all write
+      # through the combining builder, so this one redirect covers them.
       source_gen|combining_builder:
         generate_for:
           - lib/**.dart
+        options:
+          build_extensions:
+            '^lib/{{dir}}/{{file}}.dart': 'lib/{{dir}}/generated/{{file}}.g.dart'
+      freezed:
+        options:
+          build_extensions:
+            '^lib/{{dir}}/{{file}}.dart': 'lib/{{dir}}/generated/{{file}}.freezed.dart'
+      # These are riverpod_generator's defaults (riverpod_analyzer_utils
+      # BuildYamlOptions); written out so a package bump cannot rename
+      # providers silently.
+      riverpod_generator:
+        options:
+          provider_name_prefix: ""
+          provider_family_name_prefix: ""
+          provider_name_suffix: "Provider"
+          provider_family_name_suffix: "Provider"

@@ -15,7 +15,7 @@ A new package entry records the latest stable version and licence at the time it
 - Why: required by the Foundation checklist; lints enforce our Riverpod rules automatically.
 - Rejected: hand-written providers (legacy, error-prone); `built_value` (heavier); `dart_mappable` (smaller ecosystem).
 
-## D-003 — Generated files sit next to their source
+## D-003 — Generated files sit next to their source (superseded by D-051)
 - Context: `build.yaml` redirects outputs to `generated/` sub-folders for four hard-coded directories, and breaks for any new folder.
 - Decision: remove the `build_extensions` redirect; use the default `x.g.dart` / `x.freezed.dart` beside the source.
 - Why: works for every folder, including `.fttemplates`-generated features; zero custom config.
@@ -269,3 +269,10 @@ A new package entry records the latest stable version and licence at the time it
 - Hive files stay in the documents directory and are still in iCloud/device backups. With D-048 the cache box is AES-encrypted and its key now never leaves the device, so a restored cache file cannot be read (a missing key deletes it); the settings box holds no personal data. Excluding the folder from backup would need native code and moving the files would risk existing users' settings, so neither is done.
 - Why: secrets stay on the device they were created on; available after the first unlock so background work (push) can read them.
 - Rejected: `unlocked_this_device` (secrets unreadable while the phone is locked, breaks background refresh); `passcode` (removes the item when the passcode is turned off); a lazy migration on the next write (the cache key is never written again).
+
+## D-051 — Generated code lives in `generated/` folders (supersedes D-003)
+- Context: with D-003 every folder mixed sources with `*.g.dart` / `*.freezed.dart` files. D-003 rejected `generated/` folders only because the old `build.yaml` listed four directories by hand. `build_config` capture groups (`{{dir}}`, `{{file}}`) express the redirect once for every folder.
+- Decision: `lib/<dir>/foo.dart` generates `lib/<dir>/generated/foo.g.dart` and `lib/<dir>/generated/foo.freezed.dart`; the source declares `part 'generated/foo.g.dart';`. `build.yaml` sets `build_extensions` `'^lib/{{dir}}/{{file}}.dart'` on `source_gen|combining_builder` (which writes the `json_serializable`, `riverpod_generator` and `go_router_builder` output) and on `freezed`; there is no per-folder or per-feature path list. `riverpod_generator`'s name options are written out with their current defaults (`""` prefixes, `Provider` suffixes; `riverpod_analyzer_utils` `BuildYamlOptions`), so no provider name changed (all 110 generated provider variables compared before and after) and a package bump cannot rename them silently. `.fttemplates` emits the same `part` lines. `lib/generated/` (easy_localization output) stays where it is. `test/tool/generated_folders_test.dart` fails if a `*.g.dart` / `*.freezed.dart` file under `lib/`, `test/` or `integration_test/` is not directly inside a `generated/` folder, or if a `part` directive in `lib/` or `.fttemplates/` does not point into `generated/`.
+- Limit: a file directly in `lib/` (no sub-folder) does not match `lib/{{dir}}/…`; today no such file has a `part`. Put annotated code in a sub-folder.
+- Why: sources and generated code are separated in every folder, for every current and future feature, with one rule. Verified on builder versions build_runner 2.16.2, source_gen 4.3.1, freezed 4.0.2, json_serializable 6.14.1, riverpod_generator 4.0.9, go_router_builder 4.5.0.
+- Rejected: D-003's files beside the source (owner rule: permanent `generated/` folders); per-folder redirects (break for every new folder, the reason D-003 existed).
