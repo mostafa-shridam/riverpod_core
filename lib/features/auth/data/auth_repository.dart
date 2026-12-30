@@ -4,7 +4,7 @@ import 'package:riverpod_core/features/auth/data/models/auth_requests.dart';
 import 'package:riverpod_core/features/auth/data/models/auth_session.dart';
 import 'package:riverpod_core/features/auth/data/sources/auth_remote_source.dart';
 
-part 'auth_repository.g.dart';
+part 'generated/auth_repository.g.dart';
 
 /// Auth use cases for the UI. Every failure leaves as an `AppException`.
 class AuthRepository {

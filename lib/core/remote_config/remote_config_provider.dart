@@ -8,7 +8,7 @@ import 'package:riverpod_core/core/remote_config/remote_config_repository.dart';
 import 'package:riverpod_core/core/remote_config/remote_config_source.dart';
 import 'package:riverpod_core/core/storage/cache/cached_repository_helper.dart';
 
-part 'remote_config_provider.g.dart';
+part 'generated/remote_config_provider.g.dart';
 
 /// Where the config comes from: the endpoint, or the built-in mock when
 /// `REMOTE_CONFIG_MOCK` is set. Override in tests.

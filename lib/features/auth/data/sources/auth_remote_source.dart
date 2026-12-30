@@ -8,7 +8,7 @@ import 'package:riverpod_core/features/auth/data/models/auth_requests.dart';
 import 'package:riverpod_core/features/auth/data/models/auth_session.dart';
 import 'package:riverpod_core/features/auth/data/sources/auth_mock_source.dart';
 
-part 'auth_remote_source.g.dart';
+part 'generated/auth_remote_source.g.dart';
 
 /// Talks to the auth endpoints. Throws `DioException` (its `error` is an
 /// `AppException`) or an `AppException`; the repository maps everything once.

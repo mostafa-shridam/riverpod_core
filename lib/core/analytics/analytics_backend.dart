@@ -1,7 +1,7 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'analytics_backend.g.dart';
+part 'generated/analytics_backend.g.dart';
 
 /// The Firebase Analytics calls the app uses, so tests never need the plugin.
 abstract interface class AnalyticsBackend {

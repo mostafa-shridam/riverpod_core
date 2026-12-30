@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:local_auth/local_auth.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'biometric_service.g.dart';
+part 'generated/biometric_service.g.dart';
 
 /// Outcome of one authentication attempt. The UI never sees an exception.
 enum BiometricResult {

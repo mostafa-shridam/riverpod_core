@@ -4,7 +4,7 @@ import 'package:riverpod_core/core/remote_config/remote_config_provider.dart';
 import 'package:riverpod_core/core/storage/prefs_storage.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-part 'app_gate_providers.g.dart';
+part 'generated/app_gate_providers.g.dart';
 
 /// Opens a URL outside the app (the store page). Override in tests.
 typedef StoreOpener = Future<bool> Function(Uri uri);

@@ -5,7 +5,7 @@ import 'package:riverpod_core/core/notifications/notification_providers.dart';
 import 'package:riverpod_core/core/notifications/routing/notification_router.dart';
 import 'package:riverpod_core/core/router/routes.dart';
 
-part 'notification_router_provider.g.dart';
+part 'generated/notification_router_provider.g.dart';
 
 /// The one [NotificationRouter]. Taps wait in its queue until the app router
 /// is attached and the user is signed in; `routeForDeepLink` is the route map.

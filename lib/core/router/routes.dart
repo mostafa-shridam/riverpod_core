@@ -20,7 +20,7 @@ import 'package:riverpod_core/features/showcase/presentation/pages/showcase_page
 import 'package:riverpod_core/features/videos/presentation/pages/video_detail_page.dart';
 import 'package:riverpod_core/features/videos/presentation/pages/videos_page.dart';
 
-part 'routes.g.dart';
+part 'generated/routes.g.dart';
 
 @TypedGoRoute<SplashRoute>(path: SplashPage.routeName)
 class SplashRoute extends GoRouteData with $SplashRoute {

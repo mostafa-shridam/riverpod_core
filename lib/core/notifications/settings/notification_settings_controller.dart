@@ -2,7 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:riverpod_core/core/notifications/settings/notification_settings.dart';
 import 'package:riverpod_core/core/storage/prefs_storage.dart';
 
-part 'notification_settings_controller.g.dart';
+part 'generated/notification_settings_controller.g.dart';
 
 /// Owns [NotificationSettings]: loads them from the settings store and saves
 /// every change. The master flag lives in `PrefsStorage.notificationsEnabled`.

@@ -8,8 +8,8 @@ Modules audited: networking, auth, cache, notifications, firebase, remote_config
 deep_links, app_lock.
 
 Paths are relative to `lib/` unless they start with `test/`, `android/`, `ios/`, `tool/`,
-`integration_test/` or `.fttemplates/`. Generated `*.g.dart` / `*.freezed.dart` files next to
-a listed source belong to that source and are not repeated.
+`integration_test/` or `.fttemplates/`. Generated `*.g.dart` / `*.freezed.dart` files (in the `generated/` folder next to
+a listed source since D-051) belong to that source and are not repeated.
 
 ---
 

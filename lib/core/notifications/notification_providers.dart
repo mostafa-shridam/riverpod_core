@@ -17,7 +17,7 @@ import 'package:riverpod_core/core/permissions/app_permission.dart';
 import 'package:riverpod_core/core/permissions/permission_service.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-part 'notification_providers.g.dart';
+part 'generated/notification_providers.g.dart';
 
 /// The clock of the notification system: override in tests.
 @Riverpod(keepAlive: true)

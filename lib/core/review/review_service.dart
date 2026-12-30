@@ -3,7 +3,7 @@ import 'package:in_app_review/in_app_review.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:riverpod_core/core/storage/prefs_storage.dart';
 
-part 'review_service.g.dart';
+part 'generated/review_service.g.dart';
 
 /// Settings key of the last time the review prompt was shown. A device
 /// setting (no `user.` prefix): it survives logout.

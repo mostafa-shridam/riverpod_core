@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'auth_requests.freezed.dart';
-part 'auth_requests.g.dart';
+part 'generated/auth_requests.freezed.dart';
+part 'generated/auth_requests.g.dart';
 
 /// Body of `POST /auth/login`.
 @freezed

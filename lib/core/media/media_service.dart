@@ -10,7 +10,7 @@ import 'package:riverpod_core/core/errors/error_mapper.dart';
 import 'package:riverpod_core/core/media/image_processing.dart';
 import 'package:riverpod_core/core/media/picked_media.dart';
 
-part 'media_service.g.dart';
+part 'generated/media_service.g.dart';
 
 /// Where an image or video comes from.
 enum MediaSource { camera, gallery }

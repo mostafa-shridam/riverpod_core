@@ -2,7 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:riverpod_core/core/auth/session_controller.dart';
 import 'package:riverpod_core/core/errors/app_exception.dart';
 
-part 'token_refresher.g.dart';
+part 'generated/token_refresher.g.dart';
 
 /// Renews the access token and stores the new one. The auth feature provides the real
 /// implementation (it owns the refresh endpoint); the network layer only calls

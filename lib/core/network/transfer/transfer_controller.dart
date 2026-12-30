@@ -6,7 +6,7 @@ import 'package:riverpod_core/core/network/transfer/download_service.dart';
 import 'package:riverpod_core/core/network/transfer/transfer_progress.dart';
 import 'package:riverpod_core/core/network/transfer/upload_service.dart';
 
-part 'transfer_controller.g.dart';
+part 'generated/transfer_controller.g.dart';
 
 /// State and actions of one transfer. AutoDispose: leaving the screen cancels
 /// a running transfer.

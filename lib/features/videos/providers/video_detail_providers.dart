@@ -2,7 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:riverpod_core/features/videos/data/models/video.dart';
 import 'package:riverpod_core/features/videos/data/videos_repository.dart';
 
-part 'video_detail_providers.g.dart';
+part 'generated/video_detail_providers.g.dart';
 
 /// The video of the detail page: the one with [id], or, when [customUrl] is
 /// set, a video built from that link.

@@ -6,7 +6,7 @@ import 'package:riverpod_core/core/device/device_info_plus_source.dart';
 import 'package:riverpod_core/core/device/device_info_source.dart';
 import 'package:riverpod_core/core/storage/prefs_storage.dart';
 
-part 'device_info_provider.g.dart';
+part 'generated/device_info_provider.g.dart';
 
 /// Settings key of the install id. Not under `user.`: it is a device setting
 /// and survives logout.

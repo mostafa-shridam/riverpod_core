@@ -48,7 +48,7 @@ Grouped by area.
 
 ### Foundation
 - Feature-first structure (`data/ providers/ presentation/`), no domain layer (D-015).
-- Riverpod 3 with code generation (`@riverpod` only), `freezed` + `json_serializable`, generated files beside their source (D-003).
+- Riverpod 3 with code generation (`@riverpod` only), `freezed` + `json_serializable`, generated files in a `generated/` folder next to their source (D-051).
 - Strict `analysis_options.yaml` (strict casts/inference/raw types plus extra lints, `always_use_package_imports`, ordered directives).
 - Config from `env/<flavor>.env` via `flutter_dotenv`, validated at startup with a clear error screen (D-024).
   Debug builds are `dev`, release builds are `prod`, `staging` only through `lib/main_staging.dart`.
@@ -287,7 +287,7 @@ flutter run -t lib/main_staging.dart         # staging
 flutter run --release                        # prod flavor; needs android/key.properties on Android (see Release)
 ```
 
-Generated code (`*.g.dart`, `*.freezed.dart`, `lib/generated/*`) is committed, so a fresh clone does not need code generation.
+Generated code (`*.g.dart`, `*.freezed.dart` in `generated/` folders next to their source, D-051; `lib/generated/*` for translations) is committed, so a fresh clone does not need code generation.
 Regenerate after changing annotated classes, routes or translation JSON:
 
 ```bash
@@ -555,7 +555,7 @@ Full text and rejected alternatives: `ai-docs/DECISIONS.md`. "Superseded" entrie
 |---|---|
 | D-001 | `CLAUDE.md` + `ai-docs/` are the only source of truth; nothing is invented outside them |
 | D-002 | Codegen toolchain: riverpod_generator, freezed, json_serializable (the lint part was dropped, see D-017) |
-| D-003 | Generated files sit next to their source (no `generated/` redirects) |
+| D-003 | Generated files next to their source (superseded by D-051) |
 | D-004 | Drift for the local DB (superseded by D-034) |
 | D-005 | One router, responsive screens instead of per-device routers |
 | D-006 | Flavors via `--dart-define-from-file` (superseded by D-024) |
@@ -600,3 +600,4 @@ Full text and rejected alternatives: `ai-docs/DECISIONS.md`. "Superseded" entrie
 | D-045 | Temporary `UPGRADE_PLAN.md` (exception to D-044, deleted when the upgrade is done) |
 | D-046 | Mock sign-in in the dev flavor only |
 | D-047 | `material_ui` / `cupertino_ui` replace the SDK Material/Cupertino imports; one delegate list |
+| D-051 | Generated code in `generated/` folders next to its source, one `build.yaml` rule for all of `lib/` (supersedes D-003) |

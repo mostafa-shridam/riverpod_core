@@ -1,7 +1,7 @@
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'crash_backend.g.dart';
+part 'generated/crash_backend.g.dart';
 
 /// The Crashlytics calls the app uses, so tests never need the plugin.
 abstract interface class CrashBackend {

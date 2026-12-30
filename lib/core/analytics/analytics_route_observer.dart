@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:riverpod_core/core/analytics/analytics_service.dart';
 
-part 'analytics_route_observer.g.dart';
+part 'generated/analytics_route_observer.g.dart';
 
 /// Logs a screen view whenever a named page route becomes the top route.
 /// Unnamed routes (dialogs, sheets) are ignored. Give it to the router's

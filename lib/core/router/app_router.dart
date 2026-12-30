@@ -16,7 +16,7 @@ import 'package:riverpod_core/core/startup/splash_page.dart';
 import 'package:riverpod_core/core/startup/startup_controller.dart';
 import 'package:riverpod_core/core/storage/prefs_storage.dart';
 
-part 'app_router.g.dart';
+part 'generated/app_router.g.dart';
 
 /// Whether onboarding was seen. Null while the settings are still loading.
 @Riverpod(keepAlive: true)

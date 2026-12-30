@@ -1,7 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:riverpod_core/features/videos/data/videos_repository.dart';
 
-part 'favorite_videos_controller.g.dart';
+part 'generated/favorite_videos_controller.g.dart';
 
 /// Ids of the favorite videos, persisted through the repository (prefs).
 @riverpod

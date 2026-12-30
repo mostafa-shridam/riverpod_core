@@ -2,7 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_core/core/errors/app_exception.dart';
 import 'package:riverpod_core/core/network/pagination/page_request.dart';
 
-part 'paginated_state.freezed.dart';
+part 'generated/paginated_state.freezed.dart';
 
 /// State of a paginated list. [pageError] is set when loading the next page
 /// failed: the loaded items stay, and [nextRequest] is the request to retry.

@@ -15,7 +15,7 @@ import 'package:riverpod_core/core/network/session_events.dart';
 import 'package:riverpod_core/core/network/token_refresher.dart';
 import 'package:riverpod_core/core/storage/secure_storage.dart';
 
-part 'dio_client.g.dart';
+part 'generated/dio_client.g.dart';
 
 /// Where request log lines go. Default: `dart:developer` (bootstrap replaces it
 /// with the app logger).

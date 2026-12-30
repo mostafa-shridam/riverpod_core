@@ -2,7 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:riverpod_core/core/logger/app_logger.dart';
 
-part 'firebase_bootstrap.g.dart';
+part 'generated/firebase_bootstrap.g.dart';
 
 /// Starts Firebase. Seam: tests override [firebaseInitializer].
 typedef FirebaseInitializer = Future<void> Function();

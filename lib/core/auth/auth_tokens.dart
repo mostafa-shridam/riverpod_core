@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'auth_tokens.freezed.dart';
-part 'auth_tokens.g.dart';
+part 'generated/auth_tokens.freezed.dart';
+part 'generated/auth_tokens.g.dart';
 
 /// Access and refresh tokens. Stored only in `SecureStorage`.
 @freezed

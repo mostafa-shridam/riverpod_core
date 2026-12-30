@@ -4,7 +4,7 @@ import 'package:riverpod_core/core/errors/error_mapper.dart';
 import 'package:riverpod_core/core/network/dio_client.dart';
 import 'package:riverpod_core/core/network/transfer/transfer_progress.dart';
 
-part 'upload_service.g.dart';
+part 'generated/upload_service.g.dart';
 
 /// One file part of a multipart upload.
 class UploadFile {

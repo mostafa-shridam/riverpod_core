@@ -16,7 +16,7 @@ import 'package:riverpod_core/core/notifications/settings/notification_settings.
 import 'package:riverpod_core/core/notifications/settings/notification_settings_controller.dart';
 import 'package:riverpod_core/core/permissions/permission_service.dart';
 
-part 'notification_service_provider.g.dart';
+part 'generated/notification_service_provider.g.dart';
 
 /// The one [NotificationService] of the app. It follows the session: sign-in
 /// registers the push token; a sign-out that was not preceded by an explicit

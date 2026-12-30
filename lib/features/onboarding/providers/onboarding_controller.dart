@@ -2,7 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:riverpod_core/core/storage/prefs_storage.dart';
 import 'package:riverpod_core/features/onboarding/data/onboarding_slides.dart';
 
-part 'onboarding_controller.g.dart';
+part 'generated/onboarding_controller.g.dart';
 
 /// Carousel state: the index of the slide shown now. Finishing stores the
 /// onboarding-seen flag; the router then leaves onboarding by itself.

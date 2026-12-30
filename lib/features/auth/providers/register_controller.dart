@@ -3,7 +3,7 @@ import 'package:riverpod_core/core/auth/session_controller.dart';
 import 'package:riverpod_core/core/errors/error_mapper.dart';
 import 'package:riverpod_core/features/auth/data/auth_repository.dart';
 
-part 'register_controller.g.dart';
+part 'generated/register_controller.g.dart';
 
 /// Registration form state. Success signs the new user in.
 @riverpod

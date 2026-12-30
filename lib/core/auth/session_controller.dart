@@ -18,7 +18,7 @@ import 'package:riverpod_core/core/storage/prefs_storage.dart';
 import 'package:riverpod_core/core/storage/secure_storage.dart';
 import 'package:riverpod_core/shared/models/auth_user.dart';
 
-part 'session_controller.g.dart';
+part 'generated/session_controller.g.dart';
 
 /// Whether the user is signed in, as far as the app knows yet.
 enum SessionStatus { unknown, signedOut, signedIn }

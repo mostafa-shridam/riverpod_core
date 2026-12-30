@@ -8,7 +8,7 @@ import 'package:riverpod_core/core/storage/cache/cache_policy.dart';
 import 'package:riverpod_core/core/storage/cache/cache_result.dart';
 import 'package:riverpod_core/core/storage/cache/cache_store.dart';
 
-part 'cached_repository_helper.g.dart';
+part 'generated/cached_repository_helper.g.dart';
 
 /// A network fetch result: the value and the ETag the server sent, if any.
 /// A null [value] means the server answered "not modified" (304) to the ETag

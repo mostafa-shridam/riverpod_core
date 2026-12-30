@@ -4,7 +4,7 @@ import 'package:hive_ce/hive_ce.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:riverpod_core/core/storage/secure_storage.dart';
 
-part 'hive_boxes.g.dart';
+part 'generated/hive_boxes.g.dart';
 
 /// Names of the two boxes. Opened once in bootstrap (D-034).
 abstract final class HiveBoxNames {

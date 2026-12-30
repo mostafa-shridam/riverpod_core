@@ -6,7 +6,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:riverpod_core/core/design_system/widgets/media/app_video_source.dart';
 import 'package:video_player/video_player.dart';
 
-part 'app_video_backend.g.dart';
+part 'generated/app_video_backend.g.dart';
 
 /// Raw playback facts reported by an [AppVideoBackend].
 @immutable

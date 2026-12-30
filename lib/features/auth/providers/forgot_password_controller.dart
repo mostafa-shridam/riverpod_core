@@ -2,7 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:riverpod_core/core/errors/error_mapper.dart';
 import 'package:riverpod_core/features/auth/data/auth_repository.dart';
 
-part 'forgot_password_controller.g.dart';
+part 'generated/forgot_password_controller.g.dart';
 
 /// Forgot-password form state. Success only means the request was accepted.
 @riverpod

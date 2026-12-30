@@ -8,7 +8,7 @@ import 'package:riverpod_core/core/errors/error_mapper.dart';
 import 'package:riverpod_core/core/network/dio_client.dart';
 import 'package:riverpod_core/core/network/transfer/transfer_progress.dart';
 
-part 'download_service.g.dart';
+part 'generated/download_service.g.dart';
 
 /// Where downloads are saved. Default: the app cache directory. Tests
 /// override it with a temp directory.

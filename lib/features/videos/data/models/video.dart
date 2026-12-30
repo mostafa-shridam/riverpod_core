@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'video.freezed.dart';
-part 'video.g.dart';
+part 'generated/video.freezed.dart';
+part 'generated/video.g.dart';
 
 /// One playable video. [url] is a direct MP4 or an HLS (`.m3u8`) link: the
 /// player cannot open page links such as YouTube (D-029).
