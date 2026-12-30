@@ -600,4 +600,7 @@ Full text and rejected alternatives: `ai-docs/DECISIONS.md`. "Superseded" entrie
 | D-045 | Temporary `UPGRADE_PLAN.md` (exception to D-044, deleted when the upgrade is done) |
 | D-046 | Mock sign-in in the dev flavor only |
 | D-047 | `material_ui` / `cupertino_ui` replace the SDK Material/Cupertino imports; one delegate list |
+| D-048 | No Android backup, AES-encrypted Hive cache box, redacted crash reports (S-02, S-03, S-04) |
+| D-049 | Android toolchain for Flutter 3.50.0: Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20 |
+| D-050 | iOS keychain `first_unlock_this_device`, migrated once without logging anyone out (S-15) |
 | D-051 | Generated code in `generated/` folders next to its source, one `build.yaml` rule for all of `lib/` (supersedes D-003) |
