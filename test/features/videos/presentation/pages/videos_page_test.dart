@@ -325,7 +325,7 @@ void main() {
               '../../../../goldens/videos/list_${scene.key}_${mode.name}.png',
             ),
           );
-        });
+        }, tags: ['golden']);
       }
     }
   });

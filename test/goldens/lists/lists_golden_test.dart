@@ -42,6 +42,6 @@ void main() {
         find.byType(Scaffold),
         matchesGoldenFile('lists_footers_${mode.name}_$lang.png'),
       );
-    });
+    }, tags: ['golden']);
   }
 }

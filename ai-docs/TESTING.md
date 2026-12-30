@@ -32,10 +32,15 @@
 ## Commands
 ```
 flutter test                       # all
+flutter test --exclude-tags golden # non-golden tests (Ubuntu CI)
+flutter test --tags golden         # golden tests; run locally on macOS
 flutter test test/core/error       # one folder
-flutter test --coverage            # CI
+flutter test --coverage --exclude-tags golden # Ubuntu CI
 flutter test integration_test      # needs a device/emulator; not part of the default gate
 ```
+
+Golden tests are tagged `golden` because Flutter's rasterization differs across
+operating systems. Run them on macOS; Ubuntu CI runs the rest of the test suite.
 
 ## Integration tests
 - Location: `integration_test/`. `app_flow_test.dart` drives the real app through `bootstrap` on a device: onboarding, sign-in (wrong and right credentials), videos, favorite, About, logout.

@@ -95,7 +95,7 @@ void main() {
             '../../../../goldens/async/${c.name}_${mode.name}.png',
           ),
         );
-      });
+      }, tags: ['golden']);
     }
   }
 
@@ -110,6 +110,6 @@ void main() {
           '../../../../goldens/async/${c.name}_scale2_tablet.png',
         ),
       );
-    });
+    }, tags: ['golden']);
   }
 }

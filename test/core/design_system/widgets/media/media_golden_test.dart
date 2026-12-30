@@ -61,7 +61,7 @@ void main() {
           ),
         );
         expect(tester.takeException(), isNull);
-      });
+      }, tags: ['golden']);
     }
   }
 
@@ -78,5 +78,5 @@ void main() {
       matchesGoldenFile('../../../../goldens/media/controls_light_en_x2.png'),
     );
     expect(tester.takeException(), isNull);
-  });
+  }, tags: ['golden']);
 }

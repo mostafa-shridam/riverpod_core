@@ -228,7 +228,7 @@ void main() {
             '../../../../goldens/videos/detail_${mode.name}.png',
           ),
         );
-      });
+      }, tags: ['golden']);
     }
   });
 }

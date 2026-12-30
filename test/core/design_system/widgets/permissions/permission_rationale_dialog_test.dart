@@ -180,7 +180,7 @@ void main() {
             '../../../../goldens/permissions/rationale_${mode.name}.png',
           ),
         );
-      });
+      }, tags: ['golden']);
     }
   });
 }

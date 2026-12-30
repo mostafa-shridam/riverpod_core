@@ -18,6 +18,6 @@ void main() {
         find.byType(MaterialApp),
         matchesGoldenFile('../../goldens/showcase/top_${mode.name}.png'),
       );
-    });
+    }, tags: ['golden']);
   }
 }

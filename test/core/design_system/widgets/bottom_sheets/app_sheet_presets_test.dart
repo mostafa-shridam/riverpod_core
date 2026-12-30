@@ -260,7 +260,7 @@ void main() {
             '../../../../goldens/bottom_sheets/action_$name.png',
           ),
         );
-      });
+      }, tags: ['golden']);
 
       testWidgets('selection sheet $name', (tester) async {
         await openWith(
@@ -282,7 +282,7 @@ void main() {
             '../../../../goldens/bottom_sheets/selection_$name.png',
           ),
         );
-      });
+      }, tags: ['golden']);
 
       testWidgets('form sheet $name', (tester) async {
         await openWith(
@@ -301,7 +301,7 @@ void main() {
           find.byType(MaterialApp),
           matchesGoldenFile('../../../../goldens/bottom_sheets/form_$name.png'),
         );
-      });
+      }, tags: ['golden']);
     }
 
     testWidgets('form sheet at text scale 2.0', (tester) async {
@@ -321,7 +321,7 @@ void main() {
         find.byType(MaterialApp),
         matchesGoldenFile('../../../../goldens/bottom_sheets/form_scale2.png'),
       );
-    });
+    }, tags: ['golden']);
 
     testWidgets('action sheet at text scale 2.0', (tester) async {
       await openWith(
@@ -340,6 +340,6 @@ void main() {
           '../../../../goldens/bottom_sheets/action_scale2.png',
         ),
       );
-    });
+    }, tags: ['golden']);
   });
 }

@@ -35,7 +35,7 @@ void main() {
         find.byType(SecuritySettingsPage),
         matchesGoldenFile('security_settings_${mode.name}_$lang.png'),
       );
-    });
+    }, tags: ['golden']);
 
     testWidgets('lock screen ${mode.name} $lang', (tester) async {
       await pumpApp(
@@ -50,7 +50,7 @@ void main() {
         find.byType(AppLockScreen),
         matchesGoldenFile('lock_screen_${mode.name}_$lang.png'),
       );
-    });
+    }, tags: ['golden']);
   }
 
   for (final lang in ['en', 'ar']) {
@@ -72,6 +72,6 @@ void main() {
         find.byType(SecuritySettingsPage),
         matchesGoldenFile('security_settings_tablet_unavailable_$lang.png'),
       );
-    });
+    }, tags: ['golden']);
   }
 }

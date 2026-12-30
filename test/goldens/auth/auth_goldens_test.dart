@@ -31,7 +31,7 @@ void main() {
         find.byType(Scaffold),
         matchesGoldenFile('login_${mode.name}_$lang.png'),
       );
-    });
+    }, tags: ['golden']);
 
     testWidgets('register ${mode.name} $lang', (tester) async {
       await pumpAuthPage(
@@ -48,6 +48,6 @@ void main() {
         find.byType(Scaffold),
         matchesGoldenFile('register_${mode.name}_$lang.png'),
       );
-    });
+    }, tags: ['golden']);
   }
 }

@@ -31,6 +31,6 @@ void main() {
         find.byType(Scaffold),
         matchesGoldenFile('onboarding_${mode.name}_$lang.png'),
       );
-    });
+    }, tags: ['golden']);
   }
 }

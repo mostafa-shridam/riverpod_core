@@ -396,7 +396,7 @@ void main() {
             type: AppStatusType.success,
           ),
         );
-      });
+      }, tags: ['golden']);
 
       testWidgets('alert error $name', (tester) async {
         await golden(
@@ -409,7 +409,7 @@ void main() {
             type: AppStatusType.error,
           ),
         );
-      });
+      }, tags: ['golden']);
 
       testWidgets('confirm destructive $name', (tester) async {
         await golden(
@@ -422,7 +422,7 @@ void main() {
             isDestructive: true,
           ),
         );
-      });
+      }, tags: ['golden']);
 
       testWidgets('input $name', (tester) async {
         await golden(
@@ -434,7 +434,7 @@ void main() {
             label: ar ? 'الاسم' : 'Name',
           ),
         );
-      });
+      }, tags: ['golden']);
 
       testWidgets('loading $name', (tester) async {
         await golden(
@@ -443,7 +443,7 @@ void main() {
           (c) => AppLoadingDialog.show(context: c, message: title),
           endless: true,
         );
-      });
+      }, tags: ['golden']);
     }
 
     testWidgets('confirm at text scale 2.0', (tester) async {
@@ -462,7 +462,7 @@ void main() {
         find.byType(MaterialApp),
         matchesGoldenFile('../../../../goldens/dialogs/confirm_scale2.png'),
       );
-    });
+    }, tags: ['golden']);
 
     testWidgets('alert at text scale 2.0 in Arabic', (tester) async {
       await openWith(
@@ -480,6 +480,6 @@ void main() {
         find.byType(MaterialApp),
         matchesGoldenFile('../../../../goldens/dialogs/alert_scale2.png'),
       );
-    });
+    }, tags: ['golden']);
   });
 }

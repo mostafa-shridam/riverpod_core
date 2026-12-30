@@ -177,7 +177,7 @@ void main() {
             '../../../../goldens/selection/gallery_${mode.name}_x${scale.toInt()}.png',
           ),
         );
-      });
+      }, tags: ['golden']);
     }
   }
 }

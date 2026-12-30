@@ -49,6 +49,6 @@ void main() {
         find.byType(Scaffold),
         matchesGoldenFile('inputs_${mode.name}_$lang.png'),
       );
-    });
+    }, tags: ['golden']);
   }
 }

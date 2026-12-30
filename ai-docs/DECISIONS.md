@@ -276,3 +276,9 @@ A new package entry records the latest stable version and licence at the time it
 - Limit: a file directly in `lib/` (no sub-folder) does not match `lib/{{dir}}/…`; today no such file has a `part`. Put annotated code in a sub-folder.
 - Why: sources and generated code are separated in every folder, for every current and future feature, with one rule. Verified on builder versions build_runner 2.16.2, source_gen 4.3.1, freezed 4.0.2, json_serializable 6.14.1, riverpod_generator 4.0.9, go_router_builder 4.5.0.
 - Rejected: D-003's files beside the source (owner rule: permanent `generated/` folders); per-folder redirects (break for every new folder, the reason D-003 existed).
+
+## D-052 — Golden tests run on macOS, not Ubuntu CI
+- Context: the Ubuntu CI test run reports pixel mismatches in golden tests while those same goldens pass locally on macOS. The Ubuntu gate used the same pinned Flutter version, and its 182 failed tests were all golden pixel comparisons.
+- Decision: tag every golden test `golden`. Ubuntu CI runs `flutter test --coverage --exclude-tags golden`; developers run `flutter test --tags golden` on macOS as part of the gate. Keep golden files and comparison tolerances unchanged.
+- Why: platform-specific rasterization makes cross-operating-system pixel comparisons unreliable; non-golden tests remain in the Ubuntu gate and goldens remain actively tested on macOS.
+- Rejected: regenerating goldens or increasing tolerance, which would mask visual changes instead of addressing the platform mismatch.

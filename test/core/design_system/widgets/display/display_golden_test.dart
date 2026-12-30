@@ -240,7 +240,7 @@ void main() {
             '../../../../goldens/display/gallery_${mode.name}_x${scale.toInt()}.png',
           ),
         );
-      });
+      }, tags: ['golden']);
     }
   }
 }

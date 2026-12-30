@@ -99,7 +99,7 @@ void main() {
             '../../../../goldens/display/layout_phone_${mode.name}_x${scale.toInt()}.png',
           ),
         );
-      });
+      }, tags: ['golden']);
     }
   }
 
@@ -121,6 +121,6 @@ void main() {
           '../../../../goldens/display/layout_tablet_${mode.name}.png',
         ),
       );
-    });
+    }, tags: ['golden']);
   }
 }

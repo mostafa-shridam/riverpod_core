@@ -58,7 +58,7 @@ void main() {
         find.byType(Scaffold),
         matchesGoldenFile('force_update_${mode.name}_$lang.png'),
       );
-    });
+    }, tags: ['golden']);
 
     testWidgets('maintenance ${mode.name} $lang', (tester) async {
       await pumpAuthPage(
@@ -73,6 +73,6 @@ void main() {
         find.byType(Scaffold),
         matchesGoldenFile('maintenance_${mode.name}_$lang.png'),
       );
-    });
+    }, tags: ['golden']);
   }
 }

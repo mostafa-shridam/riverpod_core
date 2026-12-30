@@ -208,7 +208,7 @@ void main() {
           find.byType(MaterialApp),
           matchesGoldenFile('../../../../goldens/bottom_sheets/base_$name.png'),
         );
-      });
+      }, tags: ['golden']);
     }
   });
 }

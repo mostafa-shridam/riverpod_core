@@ -228,7 +228,7 @@ void main() {
           find.byKey(const ValueKey('about-page')),
           matchesGoldenFile('../../goldens/more/about_${mode.name}.png'),
         );
-      });
+      }, tags: ['golden']);
     }
 
     testWidgets('about_tablet_en', (tester) async {
@@ -237,7 +237,7 @@ void main() {
         find.byKey(const ValueKey('about-page')),
         matchesGoldenFile('../../goldens/more/about_tablet_en.png'),
       );
-    });
+    }, tags: ['golden']);
   });
 }
 

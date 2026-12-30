@@ -60,6 +60,6 @@ void main() {
         find.byType(Scaffold),
         matchesGoldenFile('buttons_${mode.name}_$lang.png'),
       );
-    });
+    }, tags: ['golden']);
   }
 }
