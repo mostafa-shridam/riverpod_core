@@ -279,6 +279,6 @@ A new package entry records the latest stable version and licence at the time it
 
 ## D-052 — Golden tests run on macOS, not Ubuntu CI
 - Context: the Ubuntu CI test run reports pixel mismatches in golden tests while those same goldens pass locally on macOS. The Ubuntu gate used the same pinned Flutter version, and its 182 failed tests were all golden pixel comparisons.
-- Decision: tag every golden test `golden`. Ubuntu CI runs `flutter test --coverage --exclude-tags golden`; developers run `flutter test --tags golden` on macOS as part of the gate. Keep golden files and comparison tolerances unchanged.
+- Decision: tag every golden test `golden`. Ubuntu CI runs `flutter test --coverage --exclude-tags golden`; a separate `golden` job on `macos-latest` runs `flutter test --tags golden` on every push and pull request, and developers run the same command locally on macOS. Keep golden files and comparison tolerances unchanged.
 - Why: platform-specific rasterization makes cross-operating-system pixel comparisons unreliable; non-golden tests remain in the Ubuntu gate and goldens remain actively tested on macOS.
 - Rejected: regenerating goldens or increasing tolerance, which would mask visual changes instead of addressing the platform mismatch.

@@ -61,6 +61,26 @@ jobs:
           path: coverage/lcov.info
           if-no-files-found: error
 
+  golden:
+    name: Golden tests (macOS)
+    if: github.event_name != 'workflow_dispatch' && github.event_name != 'schedule'
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Pub get
+        run: flutter pub get
+      - name: Create env files from the committed examples
+        run: |
+          for f in env/*.env.example; do cp "$f" "${f%.example}"; done
+      - name: Golden tests
+        run: flutter test --tags golden
+
   build-android:
     name: Build Android (debug)
     needs: test
