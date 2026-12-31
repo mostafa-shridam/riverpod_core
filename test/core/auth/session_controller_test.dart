@@ -247,6 +247,40 @@ void main() {
       expect(h.secure.values.containsKey('auth.user'), isFalse);
       expect(h.container.read(sessionEpochProvider), epochBefore + 1);
     });
+
+    test(
+      'the expired signal wipes the cache and the user settings too',
+      () async {
+        final h = await _harness(
+          secure: {
+            SecureKeys.accessToken: 'access-1',
+            SecureKeys.refreshToken: 'refresh-1',
+            'auth.user': jsonEncode(_user.toJson()),
+          },
+        );
+        await h.session.restore();
+        await h.cache.write(
+          key: 'user-1/orders',
+          payload: '[]',
+          savedAt: DateTime.utc(2026),
+        );
+        final prefs = await h.container.read(prefsStorageProvider.future);
+        await prefs.setNotificationsEnabled(value: false);
+
+        h.container.read(sessionEventsProvider).notifyExpired();
+        await Future<void>.delayed(Duration.zero);
+
+        expect(h.state, SessionStatus.signedOut);
+        expect(h.secure.values, isEmpty, reason: 'no token survives expiry');
+        expect(h.cache.read('user-1/orders'), isNull, reason: 'cache wiped');
+        expect(
+          prefs.notificationsEnabled,
+          isTrue,
+          reason: 'user setting reset',
+        );
+        expect(prefs.themeMode, 'dark', reason: 'device setting kept');
+      },
+    );
   });
 
   group('logout', () {

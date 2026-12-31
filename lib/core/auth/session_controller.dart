@@ -160,7 +160,17 @@ class SessionController extends _$SessionController
   /// Expiry: the refresh failed. The tokens are already gone (the interceptor
   /// deletes them), so only the user and local state go.
   Future<void> _endLocally() async {
-    await _secure.delete(SecureKeys.user);
+    // Session expiry is a logout the user did not ask for: wipe the same
+    // things (S-05). Secrets, cache rows and user-scoped settings all belong
+    // to the session that just ended.
+    await _bestEffort(() async {
+      final prefs = await ref.read(prefsStorageProvider.future);
+      await clearUserData(
+        secure: _secure,
+        prefs: prefs,
+        cache: ref.read(cacheStoreProvider),
+      );
+    }, 'Local wipe on session expiry failed');
     ref.read(sessionEpochProvider.notifier).bump();
     ref.read(sessionUserProvider.notifier).update(null);
     state = SessionStatus.signedOut;
