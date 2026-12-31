@@ -601,3 +601,5 @@ Full text and rejected alternatives: `ai-docs/DECISIONS.md`. "Superseded" entrie
 | D-046 | Mock sign-in in the dev flavor only |
 | D-047 | `material_ui` / `cupertino_ui` replace the SDK Material/Cupertino imports; one delegate list |
 | D-051 | Generated code in `generated/` folders next to its source, one `build.yaml` rule for all of `lib/` (supersedes D-003) |
+| D-052 | Golden tests are tagged `golden` and run on macOS, not in the Ubuntu gate |
+| D-053 | The template ships complete; the generator removes unused dependencies per size/module (`google_sign_in_ios` 6.4.1 fixes the iOS SwiftPM conflict) |
